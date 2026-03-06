@@ -1,3 +1,5 @@
+cargo-features = ["edition2024"]
+
 [package]
 name = "pd-hello"
 version = "0.1.0"
@@ -13,6 +15,12 @@ crate-type = [
 
 [dependencies]
 playdate = "*"
+playdate-sys = { version = "*", features = ["bindgen-runtime"] }
+
+[patch.crates-io]
+playdate-sys = { git = "https://github.com/boozook/playdate", branch = "main" }
+playdate-bindgen = { git = "https://github.com/boozook/playdate", branch = "main" }
+playdate-bindgen-cfg = { git = "https://github.com/boozook/playdate", branch = "main" }
 
 
 # Playdate Package Info

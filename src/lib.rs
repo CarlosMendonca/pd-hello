@@ -70,18 +70,18 @@ impl Update for State {
 
 
 /// Entry point
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub fn event_handler(_api: NonNull<PlaydateAPI>, event: SystemEvent, _sim_key_code: u32) -> EventLoopCtrl {
 	// Unsafe static storage for our state.
 	// Usually it's safe because there's only one thread.
-	pub static mut STATE: Option<State> = None;
-	if unsafe { STATE.is_none() } {
-		let state = State::new();
-		unsafe { STATE = Some(state) }
+	#[allow(static_mut_refs)]
+	unsafe {
+		pub static mut STATE: Option<State> = None;
+		if STATE.is_none() {
+			STATE = Some(State::new());
+		}
+		STATE.as_mut().expect("impossible").event(event)
 	}
-
-	// Call state.event
-	unsafe { STATE.as_mut().expect("impossible") }.event(event)
 }
 
 
