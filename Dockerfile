@@ -28,12 +28,12 @@ RUN curl -fSL https://download-cdn.panic.com/playdate_sdk/Linux/PlaydateSDK-${PL
     && rm /tmp/playdate-sdk.tar.gz
 
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y \
-    --default-toolchain nightly-2025-04-25 \
+    --default-toolchain nightly-2026-02-24 \
     --profile minimal \
     --component rust-src,rustfmt \
     --target thumbv7em-none-eabihf \
     && . /root/.cargo/env \
-    && cargo install cargo-playdate --version 0.5.8 --locked
+    && cargo install --git https://github.com/boozook/playdate --branch api-refactoring cargo-playdate
 
 ENV PLAYDATE_SDK_PATH=/opt/playdate-sdk
 ENV PATH="/root/.cargo/bin:${PLAYDATE_SDK_PATH}/bin:${PATH}"

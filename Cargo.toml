@@ -16,6 +16,10 @@ crate-type = [
 [dependencies]
 playdate = "*"
 playdate-sys = { version = "*", features = ["bindgen-runtime"] }
+bevy_ecs = { version = "0.18", default-features = false, features = [
+    "critical-section",  # no_std synchronization; parallel scheduling not needed on single-core hardware
+] }
+cortex-m = { version = "0.7", features = ["critical-section-single-core"] }
 
 [patch.crates-io]
 playdate-sys = { git = "https://github.com/boozook/playdate", branch = "main" }
