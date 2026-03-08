@@ -21,14 +21,15 @@ use pd::fs::Path;
 /// Game state
 struct State {
 	// TODO: Fill the state
+	font: pd::graphics::text::Font,
 }
 
 
 impl State {
 	fn new() -> Self {
 		// TODO: Init the state
-
-		Self {}
+		let font = pd::graphics::text::load_font("/System/Fonts/Asheville-Sans-14-Bold.pft").unwrap();
+		Self { font }
 	}
 
 
@@ -58,9 +59,9 @@ impl Update for State {
 	fn update(&mut self) -> UpdateCtrl {
 		clear(Color::WHITE);
 
-
 		// TODO: update the state of game
-
+		set_font(&self.font);
+		draw_text("Hello, World!", 100, 120).ok();
 
 		System::Default().draw_fps(0, 0);
 
